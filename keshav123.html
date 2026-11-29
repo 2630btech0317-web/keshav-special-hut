@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kesh new hut  </title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar">
+    <h2>🍔 Keshav <span>Special Hut</span></h2>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#menu" class="nav-btn">Order Now ✨</a>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="tag">🌿 100% PURE VEGETARIAN</span>
+      <h1>Good Food.<br><span>Great Mood!</span></h1>
+      <p>Delicious food, fresh ingredients and unforgettable flavours. Welcome to your favourite food destination!</p>
+      <a href="#menu" class="main-btn">Explore Menu →</a>
+      <div class="stats">
+        <div><h3>100%</h3><p>Vegetarian</p></div>
+        <div><h3>Fresh</h3><p>Every Day</p></div>
+        <div><h3>Yummy</h3><p>Every Bite</p></div>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="circle"></div>
+      <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800" alt="Delicious vegetarian pizza">
+      <div class="floating floating-one">🍕 Tasty Food</div>
+      <div class="floating floating-two">💚 Fresh & Healthy</div>
+    </div>
+  </section>
+
+  <section class="menu-section" id="menu">
+    <span class="tag">OUR SPECIALITIES</span>
+    <h2 class="section-title">Explore Our <span>Menu</span> 🍽️</h2>
+    <p class="section-desc">A little happiness served on every plate.</p>
+
+    <div class="food-grid">
+      <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=600" alt="Paneer">
+        <h3>Paneer Tikka</h3>
+        <p>Delicious and spicy paneer</p>
+        <h4>₹140</h4>
+        <button onclick="addToCart('Paneer Tikka',140)">Add to Cart +</button>
+      </div>
+
+      <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1520072959219-c595dc870360?w=600" alt="Burger">
+        <h3>Veg Burger</h3>
+        <p>Fresh and cheesy burger</p>
+        <h4>₹90</h4>
+        <button onclick="addToCart('Veg Burger',90)">Add to Cart +</button>
+      </div>
+
+      <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600" alt="Pizza">
+        <h3>Margherita Pizza</h3>
+        <p>Cheesy pizza with fresh toppings</p>
+        <h4>₹180</h4>
+        <button onclick="addToCart('Margherita Pizza',180)">Add to Cart +</button>
+      </div>
+
+      <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600" alt="Dosa">
+        <h3>Masala Dosa</h3>
+        <p>Crispy South Indian delight</p>
+        <h4>₹100</h4>
+        <button onclick="addToCart('Masala Dosa',100)">Add to Cart +</button>
+      </div>
+
+      <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600" alt="Thali">
+        <h3>Veg Thali</h3>
+        <p>A complete meal of happiness</p>
+        <h4>₹160</h4>
+        <button onclick="addToCart('Veg Thali',160)">Add to Cart +</button>
+      </div>
+
+      <div class="food-card">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600" alt="Coffee">
+        <h3>Cold Coffee</h3>
+        <p>Cool and refreshing drink</p>
+        <h4>₹70</h4>
+        <button onclick="addToCart('Cold Coffee',70)">Add to Cart +</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="cart-section">
+    <span class="tag">YOUR FOOD BAG</span>
+    <h2 class="section-title">Your <span>Cart</span> 🛒</h2>
+    <div class="cart-box">
+      <div id="cart-items">Your cart is empty. Add something delicious!</div>
+      <h3>Total: ₹<span id="total">0</span></h3>
+      <button class="main-btn" onclick="checkout()">Place Order 🚀</button>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <h2>More Than Just <span>Food!</span> 💛</h2>
+    <p>At Keshav Special Hut, we believe that great food brings people together. Enjoy fresh vegetarian meals, friendly service and a colourful dining experience.</p>
+    <div class="about-features">
+      <div>🥗 Fresh Ingredients</div>
+      <div>🌱 Pure Vegetarian</div>
+      <div>❤️ Made With Love</div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <h2>🍔 Keshav Special Hut</h2>
+    <p>Good Food. Great Mood. Every Day!</p>
+    <p>© 2026 Keshav Special Hut | All Rights Reserved</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+  

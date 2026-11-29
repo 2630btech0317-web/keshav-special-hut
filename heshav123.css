@@ -1,0 +1,81 @@
+
+/* SCENE 1 - HOME */
+.hero {
+  background:
+    radial-gradient(circle at 15% 20%, #ffd6a5, transparent 35%),
+    radial-gradient(circle at 85% 80%, #ffc6ff, transparent 35%),
+    linear-gradient(135deg, #fff0d9, #ffdad5, #f7d9ff);
+  background-size: 200% 200%;
+  animation: sceneMove 10s ease infinite;
+}
+
+/* SCENE 2 - MENU */
+.menu-section {
+  background:
+    radial-gradient(circle at 10% 20%, #d9f99d, transparent 30%),
+    linear-gradient(135deg, #f0fff0, #dcfce7, #fffde7);
+}
+
+/* SCENE 3 - CART */
+.cart-section {
+  background:
+    radial-gradient(circle at 80% 15%, #e9d5ff, transparent 35%),
+    linear-gradient(135deg, #f3e8ff, #ddd6fe, #fce7f3);
+}
+
+/* SCENE 4 - ABOUT */
+.about {
+  background:
+    radial-gradient(circle at 20% 80%, #fed7aa, transparent 35%),
+    linear-gradient(135deg, #fff7ad, #ffedd5, #ffe4c7);
+}
+
+/* SCENE 5 - FOOTER */
+footer {
+  background:
+    radial-gradient(circle at 20% 20%, #51327c, transparent 40%),
+    linear-gradient(135deg, #17132d, #30204c, #111827);
+  color: white;
+}
+
+/* ANIMATED BACKGROUNDS */
+@keyframes sceneMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* FLOATING DECORATIONS */
+.hero,
+.menu-section,
+.cart-section,
+.about {
+  position: relative;
+  isolation: isolate;
+}
+
+.food-card,
+.cart-box {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.7);
+}
+
+/* SMOOTH SECTION TRANSITIONS */
+.menu-section,
+.cart-section,
+.about {
+  transition: background 0.5s ease;
+}
+
+/* MOBILE BACKGROUND */
+@media(max-width: 600px) {
+  .hero,
+  .menu-section,
+  .cart-section,
+  .about {
+    background-size: cover;
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+}
