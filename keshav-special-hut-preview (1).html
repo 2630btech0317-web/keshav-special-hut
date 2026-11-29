@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keshav Special Hut | Good Food, Great Mood</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#29213b;--orange:#ff6b35;--yellow:#ffb703;--green:#168443}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:Poppins,sans-serif;color:var(--ink);overflow-x:hidden;background:#fffaf0}
+a{color:inherit;text-decoration:none}
+.navbar{position:sticky;top:0;z-index:50;background:#ffffffed;backdrop-filter:blur(12px);box-shadow:0 5px 20px #0000000c;padding:15px 6%;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-size:1.35rem;font-weight:800}.logo span{color:var(--orange)}
+.nav-links{display:flex;gap:25px;flex-wrap:wrap}.nav-links a{font-size:.92rem;font-weight:600;transition:.25s}.nav-links a:hover{color:var(--orange)}
+.pill,.main-btn{border:0;border-radius:30px;padding:12px 22px;background:linear-gradient(45deg,var(--orange),var(--yellow));color:white;font-weight:700;cursor:pointer;box-shadow:0 8px 20px #ff6b3540;transition:.25s;display:inline-block}
+.pill:hover,.main-btn:hover{transform:translateY(-4px);box-shadow:0 12px 25px #ff6b3560}
+.hero{min-height:610px;padding:75px 8%;display:flex;align-items:center;justify-content:center;gap:6%;background:radial-gradient(circle at 15% 20%,#ffd6a5,transparent 35%),radial-gradient(circle at 85% 80%,#ffc6ff,transparent 35%),linear-gradient(135deg,#fff0d9,#ffdad5,#f7d9ff);background-size:200% 200%;animation:gradient 12s ease infinite}
+@keyframes gradient{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero-copy{max-width:570px;animation:slideIn .9s ease both}.eyebrow{display:inline-block;background:#d8f8dc;color:var(--green);padding:8px 16px;border-radius:30px;font-size:.75rem;font-weight:800;letter-spacing:1px}
+h1{font-size:clamp(2.8rem,6vw,5rem);line-height:1.08;margin:22px 0}h1 span,.section-title span{color:var(--orange)}
+.hero-copy p{line-height:1.9;color:#655c69;max-width:530px;margin-bottom:25px}
+.hero-art{width:min(42vw,440px);aspect-ratio:1;position:relative;display:grid;place-items:center;animation:bob 4s ease-in-out infinite}
+.hero-art img{width:88%;height:88%;object-fit:cover;border-radius:50%;border:12px solid white;box-shadow:0 25px 55px #7c382b30;z-index:1}
+.orbit{position:absolute;inset:0;border:3px dashed #ff9d45;border-radius:50%;animation:spin 25s linear infinite}
+.float-tag{position:absolute;z-index:2;background:white;padding:12px 16px;border-radius:14px;box-shadow:0 8px 25px #0002;font-weight:700;font-size:.85rem}.tag-a{top:12%;left:-5%}.tag-b{bottom:12%;right:-7%}
+@keyframes bob{50%{transform:translateY(-15px)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes slideIn{from{opacity:0;transform:translateX(-35px)}to{opacity:1;transform:translateX(0)}}
+.stats{display:flex;gap:35px;margin-top:35px}.stats strong{display:block;color:var(--orange);font-size:1.25rem}.stats small{color:#716978}
+section{padding:78px 7%;scroll-margin-top:80px}.section-head{text-align:center;margin:0 auto 38px}.section-head .eyebrow{margin-bottom:10px}.section-title{font-size:clamp(2rem,4vw,3rem);margin:8px 0}.section-desc{color:#777}
+.menu-section{background:radial-gradient(circle at 10% 20%,#d9f99d,transparent 30%),linear-gradient(135deg,#f0fff0,#dcfce7,#fffde7)}
+.food-grid{max-width:1150px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}
+.food-card{background:#ffffffed;border:1px solid #ffffffb3;padding:15px;border-radius:22px;box-shadow:0 8px 30px #29213b10;transition:.35s;overflow:hidden}
+.food-card:hover{transform:translateY(-9px) rotate(-.5deg);box-shadow:0 18px 35px #ff6b3530}
+.food-card img{width:100%;height:190px;object-fit:cover;border-radius:15px;transition:.4s}.food-card:hover img{transform:scale(1.04)}
+.food-card h3{margin:14px 0 4px}.food-card p{font-size:.85rem;color:#777}.food-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.price{color:var(--orange);font-size:1.2rem;font-weight:800}
+.add-btn{background:var(--ink);color:white;border:0;border-radius:25px;padding:10px 15px;cursor:pointer;font-weight:600;transition:.2s}.add-btn:hover{background:var(--orange);transform:scale(1.04)}
+.cart-section{background:radial-gradient(circle at 80% 15%,#e9d5ff,transparent 35%),linear-gradient(135deg,#f3e8ff,#ddd6fe,#fce7f3)}
+.cart-box{max-width:720px;margin:auto;background:#ffffffed;border:1px solid white;border-radius:24px;padding:28px;box-shadow:0 10px 30px #00000010}
+.empty{text-align:center;color:#777;padding:18px}.cart-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:15px;padding:13px 0;border-bottom:1px solid #eee}.qty-controls{display:flex;align-items:center;gap:9px}.qty-controls button{border:0;background:#ffe2d7;border-radius:8px;padding:5px 10px;cursor:pointer;font-weight:700}
+.bill{display:flex;justify-content:space-between;font-weight:800;font-size:1.3rem;margin:22px 0}.cart-actions{text-align:center}
+.about{background:radial-gradient(circle at 20% 80%,#fed7aa,transparent 35%),linear-gradient(135deg,#fff7ad,#ffedd5,#ffe4c7);text-align:center}
+.about p{max-width:760px;margin:14px auto;line-height:1.9;color:#645d65}
+.features{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:28px}.feature{padding:16px 22px;background:#ffffffb8;border:1px solid white;border-radius:16px;font-weight:700;transition:.25s}.feature:hover{transform:translateY(-6px)}
+.jobs{background:linear-gradient(135deg,#e0f2fe,#ede9fe);text-align:center}.jobs p{max-width:680px;margin:10px auto 22px;color:#625d70;line-height:1.8}
+.contact{background:linear-gradient(135deg,#fff,#fff0e8);text-align:center}.contact p{margin:8px;color:#6d6570}
+footer{background:radial-gradient(circle at 20% 20%,#51327c,transparent 40%),linear-gradient(135deg,#17132d,#30204c,#111827);color:white;text-align:center;padding:42px 15px;line-height:2}footer strong{color:#ffb703}
+.toast{position:fixed;bottom:22px;right:22px;background:#29213b;color:white;padding:13px 18px;border-radius:12px;box-shadow:0 8px 25px #0003;opacity:0;transform:translateY(15px);transition:.3s;z-index:100;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:850px){.hero{flex-direction:column;text-align:center;gap:35px}.hero-copy p{margin-left:auto;margin-right:auto}.hero-art{width:min(75vw,390px)}.stats{justify-content:center}.food-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.navbar{flex-wrap:wrap;justify-content:center}.nav-links{justify-content:center}}
+@media(max-width:560px){.navbar{padding:14px 4%}.nav-links{gap:12px}.nav-links a{font-size:.82rem}.nav-cta{display:none}.hero{padding:55px 6%}.stats{gap:18px}section{padding:58px 6%}.food-grid{grid-template-columns:1fr;max-width:380px}.cart-box{padding:18px 13px}.cart-row{grid-template-columns:1fr auto;gap:8px}.qty-controls{grid-column:1/-1;justify-content:flex-end}}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <a class="logo" href="#home">🍔 Keshav <span>Special Hut</span></a>
+  <div class="nav-links">
+    <a href="#home">Home</a><a href="#menu">Menu</a><a href="#cart">My Cart</a><a href="#about">About</a><a href="#jobs">Careers</a><a href="#contact">Contact</a>
+  </div>
+  <a class="pill nav-cta" href="#menu">Order Now ✨</a>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-copy">
+    <span class="eyebrow">🌿 100% PURE VEGETARIAN</span>
+    <h1>Good Food.<br><span>Great Mood!</span></h1>
+    <p>Delicious food, fresh ingredients and unforgettable flavours. Welcome to your favourite food destination!</p>
+    <a class="main-btn" href="#menu">Explore Menu →</a>
+    <div class="stats"><div><strong>100%</strong><small>Vegetarian</small></div><div><strong>Fresh</strong><small>Every Day</small></div><div><strong>Yummy</strong><small>Every Bite</small></div></div>
+  </div>
+  <div class="hero-art">
+    <div class="orbit"></div>
+    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=900" alt="Fresh vegetarian pizza">
+    <div class="float-tag tag-a">🍕 Tasty Food</div><div class="float-tag tag-b">💚 Fresh & Healthy</div>
+  </div>
+</header>
+
+<main>
+<section class="menu-section" id="menu">
+  <div class="section-head"><span class="eyebrow">OUR SPECIALITIES</span><h2 class="section-title">Explore Our <span>Menu</span> 🍽️</h2><p class="section-desc">A little happiness served on every plate.</p></div>
+  <div class="food-grid">
+    <article class="food-card"><img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=600" alt="Paneer Tikka"><h3>Paneer Tikka</h3><p>Delicious and spicy paneer</p><div class="food-bottom"><span class="price">₹140</span><button class="add-btn" onclick="addToCart('Paneer Tikka',140)">Add to Cart +</button></div></article>
+    <article class="food-card"><img src="https://images.unsplash.com/photo-1520072959219-c595dc870360?w=600" alt="Veg Burger"><h3>Veg Burger</h3><p>Fresh and cheesy burger</p><div class="food-bottom"><span class="price">₹90</span><button class="add-btn" onclick="addToCart('Veg Burger',90)">Add to Cart +</button></div></article>
+    <article class="food-card"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600" alt="Margherita Pizza"><h3>Margherita Pizza</h3><p>Cheesy pizza with fresh toppings</p><div class="food-bottom"><span class="price">₹180</span><button class="add-btn" onclick="addToCart('Margherita Pizza',180)">Add to Cart +</button></div></article>
+    <article class="food-card"><img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600" alt="Masala Dosa"><h3>Masala Dosa</h3><p>Crispy South Indian delight</p><div class="food-bottom"><span class="price">₹100</span><button class="add-btn" onclick="addToCart('Masala Dosa',100)">Add to Cart +</button></div></article>
+    <article class="food-card"><img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600" alt="Veg Thali"><h3>Veg Thali</h3><p>A complete meal of happiness</p><div class="food-bottom"><span class="price">₹160</span><button class="add-btn" onclick="addToCart('Veg Thali',160)">Add to Cart +</button></div></article>
+    <article class="food-card"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600" alt="Cold Coffee"><h3>Cold Coffee</h3><p>Cool and refreshing drink</p><div class="food-bottom"><span class="price">₹70</span><button class="add-btn" onclick="addToCart('Cold Coffee',70)">Add to Cart +</button></div></article>
+  </div>
+</section>
+
+<section class="cart-section" id="cart">
+  <div class="section-head"><span class="eyebrow">YOUR FOOD BAG</span><h2 class="section-title">Your <span>Cart</span> 🛒</h2><p class="section-desc">Review your delicious picks.</p></div>
+  <div class="cart-box"><div id="cart-items" class="empty">Your cart is empty. Add something delicious!</div><div class="bill"><span>Total</span><span>₹<span id="total">0</span></span></div><div class="cart-actions"><button class="main-btn" onclick="checkout()">Place Demo Order 🚀</button></div></div>
+</section>
+
+<section class="about" id="about">
+  <span class="eyebrow">OUR STORY</span><h2 class="section-title">More Than Just <span>Food!</span> 💛</h2>
+  <p>At Keshav Special Hut, we believe that great food brings people together. Enjoy fresh vegetarian meals, friendly service and a colourful dining experience.</p>
+  <div class="features"><div class="feature">🥗 Fresh Ingredients</div><div class="feature">🌱 Pure Vegetarian</div><div class="feature">❤️ Made With Love</div></div>
+</section>
+
+<section class="jobs" id="jobs">
+  <span class="eyebrow">GROW WITH US</span><h2 class="section-title">Join Our <span>Team</span> 🤝</h2>
+  <p>Interested in working with Keshav Special Hut? We welcome enthusiastic people for kitchen support, customer service and delivery coordination.</p>
+  <button class="main-btn" onclick="applyForJob()">Explore Job Opportunities</button>
+</section>
+
+<section class="contact" id="contact">
+  <span class="eyebrow">SAY HELLO</span><h2 class="section-title">Contact <span>Us</span> 📍</h2>
+  <p>Have a question about the menu or your visit?</p><p><strong>Keshav Special Hut</strong></p><p>Demo contact details can be added here.</p>
+</section>
+</main>
+
+<footer><h2>🍔 Keshav <strong>Special Hut</strong></h2><p>Good Food. Great Mood. Every Day!</p><p>© 2026 Keshav Special Hut | All Rights Reserved</p></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+let cart=[];
+let toastTimer;
+function showToast(message){
+ const toast=document.getElementById('toast');
+ toast.textContent=message;toast.classList.add('show');
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>toast.classList.remove('show'),2200);
+}
+function addToCart(name,price){
+ const existing=cart.find(item=>item.name===name);
+ if(existing)existing.quantity++;
+ else cart.push({name,price,quantity:1});
+ updateCart();showToast(name+' added to your cart!');
+}
+function changeQuantity(name,amount){
+ const item=cart.find(item=>item.name===name);
+ if(!item)return;
+ item.quantity+=amount;
+ if(item.quantity<=0)cart=cart.filter(item=>item.name!==name);
+ updateCart();
+}
+function updateCart(){
+ const container=document.getElementById('cart-items');
+ const totalElement=document.getElementById('total');
+ if(cart.length===0){
+  container.className='empty';
+  container.textContent='Your cart is empty. Add something delicious!';
+  totalElement.textContent='0';return;
+ }
+ container.className='';
+ container.innerHTML=cart.map(item=>`
+  <div class="cart-row">
+   <strong>${item.name}</strong>
+   <span>₹${item.price*item.quantity}</span>
+   <div class="qty-controls">
+    <button aria-label="Decrease ${item.name}" onclick="changeQuantity('${item.name}',-1)">−</button>
+    <span>${item.quantity}</span>
+    <button aria-label="Increase ${item.name}" onclick="changeQuantity('${item.name}',1)">+</button>
+   </div>
+  </div>`).join('');
+ totalElement.textContent=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
+}
+function checkout(){
+ if(!cart.length){showToast('Your cart is empty. Add food first!');return;}
+ const total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
+ alert('Thank you for trying Keshav Special Hut!\\nDemo order total: ₹'+total+'\\nThis preview does not submit a real order.');
+ cart=[];updateCart();showToast('Demo cart cleared. Thank you!');
+}
+function applyForJob(){
+ alert('Thanks for your interest! This is a website preview. Add a real application form and backend to receive applications.');
+}
+</script>
+</body>
+</html>
